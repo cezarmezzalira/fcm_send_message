@@ -1,0 +1,35 @@
+services:
+  publisher:
+    container_name: subscriber-to-firebase
+    image: localizaauto/queue-to-firebase:1.0.0
+    deploy:
+      resources:
+        reservations:
+          cpus: "0.5"
+          memory: "512M"
+    env_file:
+      - .env
+    restart: unless-stopped
+    volumes:
+      - ./credentials:/credentials
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_80
+    restart: unless-stopped
+    cap_add:
+      - SYS_NICE
+    environment:
+      MYSQL_DATABASE: tracker
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql-conf:/etc/mysql/conf.d
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+
+volumes:
+  mysql_data:

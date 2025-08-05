@@ -1,0 +1,4 @@
+dist
+credentials
+node_modules
+.env
